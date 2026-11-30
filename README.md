@@ -1,0 +1,70 @@
+# Are switching dynamics needed to explain area 2 responses to passive arm perturbations?
+
+Model comparison on the NLB **Area2_Bump** dataset (macaque somatosensory area 2): does a
+mechanical bump act as an **input** to a fixed linear dynamical system, or does it **change the
+dynamics**? We compare an input-driven LDS (with measured force as input) against an
+input-driven switching LDS (SLDS), and use a synthetic null (SLDS fitted to data simulated from the
+LDS) to test whether inferred switches are an artifact.
+
+## Setup
+
+```bash
+conda create -p .env python=3.10 -y
+.env/bin/python -m pip install "numpy<2" cython
+.env/bin/python -m pip install --no-build-isolation -r requirements.txt
+```
+
+Data: download `sub-Han_desc-train_behavior+ecephys.nwb` from
+[DANDI 000127](https://dandiarchive.org/dandiset/000127) and put it (or a symlink to it) in `data/`.
+
+## Reproduce
+
+All scripts write to `results/`, and each fit is saved as soon as it finishes, so runs can be
+interrupted and resumed. Approximate times are with 5–10 parallel processes on a laptop.
+
+```bash
+# 1. Align, bin, apply exclusions; prints the data summary (~1 min)
+.env/bin/python -m scripts.prepare_data
+
+# 2. Cross-validated fits, M0–M3 (inner D selection, 3 seeds, 150 EM iterations) (~45 min)
+for f in 0 1 2 3 4; do
+  .env/bin/python -m scripts.run_cv --models M0 M1 M2 M3 M3_K3 --folds $f --seeds 0 1 2 --select-D --num-iters 150 &
+done; wait
+
+# 3. Onset-forecast metric for every saved model (~5 min)
+.env/bin/python -m scripts.run_forecast
+
+# 4. Synthetic null: 10 datasets simulated from M2 (fold 0) (~35 min)
+for j in 0 1 2 3 4 5 6 7 8 9; do
+  .env/bin/python -m scripts.run_null --datasets $j --fold 0 --seeds 0 1 2 --num-iters 150 &
+done; wait
+
+# 5. Tables and figures (no fitting)
+.env/bin/python -m scripts.summarize
+.env/bin/python make_figures.py
+```
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `src/config.py` | Window (−200 to +400 ms), 20 ms bins, exclusion thresholds |
+| `src/data.py` | Loading, alignment (bump onset / movement onset), binning, exclusions |
+| `src/models.py` | Model ladder M0–M3, input design, parameter counts |
+| `src/evaluate.py` | CV splits, co-smoothing (held-out neurons), bits/spike, R² |
+| `src/forecast.py` | Onset forecast: infer state before onset, roll dynamics forward with inputs |
+| `src/switches.py` | Switch definition and timing statistics |
+| `src/figs_results.py`, `make_figures.py` | Figures from cached results |
+| `scripts/` | Entry points for each step above |
+
+## Models
+
+| Model | Dynamics | Inputs |
+|---|---|---|
+| M0 | one LDS | none |
+| M1 | one LDS | bump-onset and movement-onset impulses, each × (1, cos θ, sin θ) |
+| M2 | one LDS | M1 + measured force (fx, fy) time series |
+| M3 | SLDS, K = 2 (and 3) | same as M2 |
+
+Gaussian observations on √(spike counts); inputs enter the latent dynamics only (no direct
+input-to-neuron term). Fit with Laplace-EM in `ssm`.

@@ -1,0 +1,14 @@
+# Python environment and caches
+.env/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Raw data (1.8 GB NWB; download from DANDI 000127, see README)
+data/
+
+# Regenerable model outputs (fitted models, posteriors, per-fit results)
+results/*
+!results/data.json
+!results/summary_all_seeds.csv
+!results/summary_selected.csv

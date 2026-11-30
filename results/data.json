@@ -1,0 +1,111 @@
+{
+  "window_ms": [
+    -200,
+    400
+  ],
+  "bin_ms": 20,
+  "min_rate_hz": 1.0,
+  "n_trials_file": 826,
+  "n_trials_train_val": 364,
+  "trials_dropped": {
+    "go cue inside window": [
+      171,
+      249,
+      415,
+      632,
+      637,
+      657,
+      704,
+      761
+    ]
+  },
+  "units_total": 65,
+  "units_dropped": [
+    {
+      "unit": "301",
+      "rate_hz": 0.412,
+      "heldout": false
+    },
+    {
+      "unit": "302",
+      "rate_hz": 0.309,
+      "heldout": false
+    },
+    {
+      "unit": "304",
+      "rate_hz": 0.215,
+      "heldout": false
+    },
+    {
+      "unit": "305",
+      "rate_hz": 0.791,
+      "heldout": false
+    },
+    {
+      "unit": "306",
+      "rate_hz": 0.431,
+      "heldout": false
+    },
+    {
+      "unit": "2001",
+      "rate_hz": 0.393,
+      "heldout": false
+    },
+    {
+      "unit": "5501",
+      "rate_hz": 0.707,
+      "heldout": false
+    },
+    {
+      "unit": "6801",
+      "rate_hz": 0.351,
+      "heldout": false
+    },
+    {
+      "unit": "6901",
+      "rate_hz": 0.688,
+      "heldout": false
+    },
+    {
+      "unit": "7201",
+      "rate_hz": 0.8,
+      "heldout": false
+    },
+    {
+      "unit": "7601",
+      "rate_hz": 0.548,
+      "heldout": false
+    },
+    {
+      "unit": "8901",
+      "rate_hz": 0.459,
+      "heldout": false
+    },
+    {
+      "unit": "9001",
+      "rate_hz": 0.524,
+      "heldout": false
+    },
+    {
+      "unit": "9401",
+      "rate_hz": 0.777,
+      "heldout": false
+    },
+    {
+      "unit": "303",
+      "rate_hz": 0.342,
+      "heldout": true
+    },
+    {
+      "unit": "7801",
+      "rate_hz": 0.431,
+      "heldout": true
+    }
+  ],
+  "n_trials_kept": 356,
+  "n_passive": 163,
+  "n_active": 193,
+  "n_units_kept": 49,
+  "n_heldin_kept": 35,
+  "n_heldout_kept": 14
+}

@@ -1,0 +1,17 @@
+# Python 3.10. Install the build tools first, then the rest:
+#   pip install "numpy<2" cython
+#   pip install --no-build-isolation -r requirements.txt
+numpy==1.26.4
+scipy==1.13.1
+pandas==2.1.4
+matplotlib==3.10.9
+scikit-learn==1.7.2
+h5py==3.16.0
+pynwb==2.8.3
+hdmf==3.14.6
+autograd==1.9.1
+numba==0.68.1
+tqdm==4.70.1
+Cython==3.3.2
+nlb-tools==0.0.4
+ssm @ git+https://github.com/lindermanlab/ssm.git@eb6c8aa33e5311d3564075807dec340759dd8081
