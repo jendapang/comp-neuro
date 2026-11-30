@@ -184,3 +184,71 @@ def fig4():
     fig.suptitle("Where does the SLDS put its switches? Real passive trials vs data simulated from the input-driven LDS",
                  fontsize=16, y=0.995)
     save(fig, "fig4_switches")
+
+
+def fig5():
+    """What differs between the SLDS regimes: real data vs synthetic null."""
+    js = json.loads((R / "regimes.json").read_text())
+    z = np.load(R / "regimes.npz")
+    t = data.load()["t_bins"]
+    real, null = js["real"], js["null"]
+    A_COL, B_COL = "#1f5fa8", "#d1495b"
+
+    fig = plt.figure(figsize=(19, 5.6))
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.05, 0.8, 1.1, 1.3], wspace=0.38)
+
+    # (a) eigenvalues, real data
+    ax = fig.add_subplot(gs[0])
+    th = np.linspace(0, 2 * np.pi, 300)
+    ax.plot(np.cos(th), np.sin(th), color="0.6", lw=1)
+    for i in range(len(real)):
+        for key, c, mk, lab in [("eig_A", A_COL, "o", "regime A (pre-onset)"),
+                                ("eig_B", B_COL, "s", "regime B (onset)")]:
+            e = z[f"real{i}_{key}"]
+            ax.scatter(e.real, e.imag, color=c, marker=mk, s=40, alpha=0.75, label=lab if i == 0 else None)
+        e = z[f"m2_{i}_eig"]
+        ax.scatter(e.real, e.imag, color="k", marker="x", s=30, alpha=0.6, label="M2 (single LDS)" if i == 0 else None)
+    ax.set_xlim(0.55, 1.08); ax.set_ylim(-0.32, 0.32); ax.set_aspect("equal")
+    ax.set_xlabel("Re(λ)"); ax.set_ylabel("Im(λ)")
+    ax.set_title("Eigenvalues of A (real data, 5 folds)")
+    ax.legend(frameon=False, fontsize=10, loc="lower left")
+
+    # (b) relative change in A between regimes
+    ax = fig.add_subplot(gs[1])
+    rng = np.random.default_rng(0)
+    for x, grp, c, lab in [(0, real, REAL, "Real"), (1, null, NULL, "Null")]:
+        v = [r["rel_A_change"] for r in grp]
+        ax.scatter(x + rng.uniform(-0.12, 0.12, len(v)), v, color=c, s=50, zorder=3)
+        ax.plot([x - 0.22, x + 0.22], [np.mean(v)] * 2, color=c, lw=3)
+    ax.set_xticks([0, 1]); ax.set_xticklabels(["Real\n(5 folds)", "Null\n(10 datasets)"])
+    ax.set_xlim(-0.5, 1.5); ax.set_ylim(0, 1)
+    ax.set_ylabel("‖A_B − A_A‖ / ‖A_A‖")
+    ax.set_title("How much do the\ndynamics differ?")
+
+    # (c) decomposition of f_B - f_A in neural space
+    ax = fig.add_subplot(gs[2])
+    terms = [("dynamics", "(A_B−A_A)x"), ("input_gain", "(V_B−V_A)u"), ("offset", "b_B−b_A")]
+    w = 0.36
+    for j, (grp, c, lab) in enumerate([(real, REAL, "Real"), (null, NULL, "Null")]):
+        m = [np.mean([r["rms"][k] for r in grp]) for k, _ in terms]
+        se = [np.std([r["rms"][k] for r in grp]) / np.sqrt(len(grp)) for k, _ in terms]
+        ax.bar(np.arange(3) + (j - 0.5) * w, m, w, yerr=se, color=c, capsize=4, label=lab)
+    ax.set_xticks(range(3)); ax.set_xticklabels([f"{k.replace('_', ' ')}\n{f}" for k, f in terms], fontsize=11)
+    ax.set_ylabel("RMS effect on neurons\n(√count units, regime-B bins)")
+    ax.set_title("What does the switch change?")
+    ax.legend(frameon=False)
+
+    # (d) occupancy of regime B over time
+    ax = fig.add_subplot(gs[3])
+    for grp, pref, ls in [(real, "real", "-"), (null, "null", "--")]:
+        for cond, c in [("passive", REAL), ("active", A_COL)]:
+            occ = np.stack([z[f"{pref}{i}_occ_{cond}"] for i in range(len(grp))])
+            ax.plot(t, occ.mean(0), ls=ls, color=c if pref == "real" else "0.5" if cond == "passive" else "0.75",
+                    lw=2.5, label=f"{'Real' if pref == 'real' else 'Null'} {cond}")
+    ax.axvline(0, color="k", lw=1)
+    ax.set_ylim(0, 1); ax.set_xlabel("Time from onset (ms)"); ax.set_ylabel("P(regime B)")
+    ax.set_title("When is regime B occupied?")
+    ax.legend(frameon=False, fontsize=10.5, loc="upper left", ncol=2)
+    fig.suptitle("The SLDS regimes differ in dynamics (A) and input gain, not just an offset — far more than in the null",
+                 fontsize=16, y=1.03)
+    save(fig, "fig5_regimes")

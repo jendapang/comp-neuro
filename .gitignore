@@ -12,3 +12,4 @@ results/*
 !results/data.json
 !results/summary_all_seeds.csv
 !results/summary_selected.csv
+!results/regimes.json

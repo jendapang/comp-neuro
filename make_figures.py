@@ -101,9 +101,9 @@ def fig1():
     save(fig, "fig1_data")
 
 
-from src.figs_results import fig3, fig4  # noqa: E402
+from src.figs_results import fig3, fig4, fig5  # noqa: E402
 
-FIGS = {"fig1": fig1, "fig3": fig3, "fig4": fig4}
+FIGS = {"fig1": fig1, "fig3": fig3, "fig4": fig4, "fig5": fig5}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)
