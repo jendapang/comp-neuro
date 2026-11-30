@@ -8,13 +8,14 @@ import pandas as pd
 
 from . import config as C
 from . import data
-from .plotting import save
+from .plotting import TALK, T, fs, save, suptitle
 from .switches import NEAR_MS, first_switch_times, peak_times
 
 R = C.RESULTS_DIR
 ORDER = ["M0", "M1", "M2", "M3", "M3_K3"]
 LABELS = {"M0": "M0\nLDS", "M1": "M1\nLDS+onset", "M2": "M2\nLDS+onset\n+force",
           "M3": "M3\nSLDS K=2", "M3_K3": "M3\nSLDS K=3"}
+TALK_LABELS = {"M0": "M0", "M1": "M1", "M2": "M2", "M3": "SLDS\nK=2", "M3_K3": "SLDS\nK=3"}
 COL = {"M0": "#9e9e9e", "M1": "#7fa7d1", "M2": "#1f5fa8", "M3": "#d1495b", "M3_K3": "#e8919c"}
 REAL, NULL = "#d1495b", "#6c6c6c"
 
@@ -51,9 +52,9 @@ def fig3():
     rng = np.random.default_rng(0)
 
     fig, axes = plt.subplots(1, 3, figsize=(19, 6.2), gridspec_kw=dict(width_ratios=[1.25, 1.25, 1]))
-    panels = [("fc_bits_per_spike_passive", "Onset forecast, passive trials\n(bits/spike, all neurons)",
-               "bits_per_spike_passive"),
-              ("bits_per_spike", "Co-smoothing\n(bits/spike, held-out neurons)", None)]
+    panels = [("fc_bits_per_spike_passive", T("Onset forecast, passive trials\n(bits/spike, all neurons)",
+                                              "Forecast (passive trials)"), "bits_per_spike_passive"),
+              ("bits_per_spike", T("Co-smoothing\n(bits/spike, held-out neurons)", "Co-smoothing"), None)]
     for ax, (key, title, pkey) in zip(axes[:2], panels):
         for i, m in enumerate(ORDER):
             a = df[df.model == m][key]
@@ -62,34 +63,38 @@ def fig3():
             ax.errorbar(i + 0.32, s.mean(), yerr=s.sem(), fmt="D", color=COL[m], mec="k", ms=9, capsize=5, lw=2)
         if pkey is not None and not psth.empty:
             ax.axhline(psth[pkey].mean(), color="0.35", ls=":", lw=2)
-            ax.text(len(ORDER) - 0.5, psth[pkey].mean(), " PSTH\n reference", va="center", fontsize=11, color="0.3")
-        ax.set_xticks(range(len(ORDER))); ax.set_xticklabels([LABELS[m] for m in ORDER], fontsize=11.5)
+            if TALK:
+                ax.text(-0.45, psth[pkey].mean(), "PSTH", va="bottom", fontsize=fs(11), color="0.3")
+            else:
+                ax.text(len(ORDER) - 0.5, psth[pkey].mean(), " PSTH\n reference", va="center", fontsize=fs(11), color="0.3")
+        ax.set_xticks(range(len(ORDER))); ax.set_xticklabels([(TALK_LABELS if TALK else LABELS)[m] for m in ORDER], fontsize=fs(11.5))
         ax.set_title(title); ax.set_ylabel("bits/spike")
         ax.axvspan(2.55, 4.6, color=COL["M3"], alpha=0.05, lw=0)
-    axes[0].text(0.01, 0.02, "dots: fold × seed   ◆: best-ELBO seed, mean ± SEM over 5 folds",
-                 transform=axes[0].transAxes, fontsize=10.5, color="0.3")
+    if not TALK:
+        axes[0].text(0.01, 0.02, "dots: fold × seed   ◆: best-ELBO seed, mean ± SEM over 5 folds",
+                     transform=axes[0].transAxes, fontsize=fs(10.5), color="0.3")
 
     # Panel C: M3 - M2 gain, real vs synthetic null
     ax = axes[2]
-    metrics = [("fc_bits_per_spike_passive", "Forecast\n(passive)"), ("bits_per_spike", "Co-smoothing")]
+    metrics = [("fc_bits_per_spike_passive", "Forecast\n(passive)"), ("bits_per_spike", T("Co-smoothing", "Co-\nsmoothing"))]
     for i, (key, lab) in enumerate(metrics):
         real = _paired_gain(sel, key, "fold")
         ax.scatter(np.full(len(real), i - 0.12), real, color=REAL, s=55, zorder=3,
-                   label="real data (5 folds)" if i == 0 else None)
+                   label=T("real data (5 folds)", "real (5 folds)") if i == 0 else None)
         ax.plot([i - 0.25, i + 0.01], [real.mean()] * 2, color=REAL, lw=3)
         if nsel is not None:
             null = _paired_gain(nsel, key, "dataset")
             if len(null):
                 lo, hi = np.percentile(null, [2.5, 97.5]) if len(null) >= 10 else (null.min(), null.max())
                 ax.add_patch(plt.Rectangle((i + 0.03, lo), 0.3, hi - lo, color=NULL, alpha=0.25, lw=0,
-                                           label=f"synthetic null (data from M2, n={len(null)})" if i == 0 else None))
+                                           label=T(f"synthetic null (data from M2, n={len(null)})", f"null (n={len(null)})") if i == 0 else None))
                 ax.scatter(np.full(len(null), i + 0.18), null, color=NULL, s=22, zorder=3)
     ax.axhline(0, color="k", lw=1)
     ax.set_xticks(range(len(metrics))); ax.set_xticklabels([m[1] for m in metrics])
     ax.set_xlim(-0.5, 1.5)
-    ax.set_ylabel("M3 (SLDS) − M2 (LDS+force), bits/spike")
-    ax.set_title("Does switching help?\n(> 0 favours SLDS)")
-    ax.legend(loc="lower right", frameon=False, fontsize=10.5)
+    ax.set_ylabel(T("M3 (SLDS) − M2 (LDS+force), bits/spike", "SLDS − M2 (bits/spike)"))
+    ax.set_title(T("Does switching help?\n(> 0 favours SLDS)", "Does switching help?"))
+    ax.legend(loc="lower right", frameon=False, fontsize=fs(10.5))
     fig.tight_layout()
     save(fig, "fig3_model_comparison")
 
@@ -124,7 +129,7 @@ def fig4():
             if null_z0 is None:
                 null_z0 = (z["z_full"], z["test_idx"], int(r.dataset))
     fig = plt.figure(figsize=(19, 11))
-    gs = fig.add_gridspec(2, 4, hspace=0.45, wspace=0.35)
+    gs = fig.add_gridspec(2, 4, hspace=T(0.45, 0.6), wspace=T(0.35, 0.5))
 
     def heat(ax, zz, tid, title):
         pas = d["passive"][tid]
@@ -137,10 +142,11 @@ def fig4():
         return im
 
     ax = fig.add_subplot(gs[0, 0:2])
-    im = heat(ax, real_z0[0], real_z0[1], "Real data: SLDS regime posterior (fold 0)")
+    im = heat(ax, real_z0[0], real_z0[1], T("Real data: SLDS regime posterior (fold 0)", "Real data"))
     ax2 = fig.add_subplot(gs[0, 2:4])
     if null_z0 is not None:
-        heat(ax2, null_z0[0], null_z0[1], f"Data simulated from M2 (no switches), sim {null_z0[2]}")
+        heat(ax2, null_z0[0], null_z0[1], T(f"Data simulated from M2 (no switches), sim {null_z0[2]}",
+                                             "Simulated from M2 (no switches)"))
     else:
         ax2.text(0.5, 0.5, "null not run yet", ha="center", transform=ax2.transAxes); ax2.axis("off")
     cb = fig.colorbar(im, ax=[ax, ax2], fraction=0.015, pad=0.01); cb.set_label("P(regime B)")
@@ -161,10 +167,11 @@ def fig4():
         ax.scatter(np.full(len(per), 1) + np.random.default_rng(1).uniform(-0.15, 0.15, len(per)), per,
                    color="k", s=14, zorder=3)
     ax.axhline(chance, color="k", ls="--", lw=1.5)
-    ax.text(0.98, chance + 0.01, "chance", va="bottom", ha="right", fontsize=11, transform=ax.get_yaxis_transform())
+    ax.text(0.5, chance + 0.01, "chance", va="bottom", ha="center", fontsize=fs(11))
     ax.set_xticks(range(len(vals))); ax.set_xticklabels([v[0] for v in vals])
-    ax.set_ylim(0, 1); ax.set_ylabel(f"First switch within ±{NEAR_MS} ms\nof onset (passive, given switch)")
-    ax.set_title("Switch locked to onset?")
+    ax.set_ylim(0, 1); ax.set_ylabel(T(f"First switch within ±{NEAR_MS} ms\nof onset (passive, given switch)",
+                                        f"Fraction within ±{NEAR_MS} ms"))
+    ax.set_title(T("Switch locked to onset?", "Near onset?"))
 
     pf, pv = peak_times(d, np.arange(len(d["passive"])))
     bins = np.arange(-400, 420, 20)
@@ -177,12 +184,14 @@ def fig4():
             ax.hist(x, bins=bins, density=True, histtype="stepfilled" if name == "null" else "step",
                     color=c, alpha=0.4 if name == "null" else 1, lw=2.5, label=f"{name} (n={len(x)})")
         ax.axvline(0, color="k", lw=1)
-        ax.set_xlabel(f"First switch − {lab} (ms)"); ax.set_ylabel("Density" if k == 0 else "")
-        ax.set_title(f"Relative to {lab}")
+        ax.set_xlabel(T(f"First switch − {lab} (ms)", "Switch time (ms)")); ax.set_ylabel("Density" if k == 0 else "")
+        ax.set_title(T(f"Relative to {lab}", f"vs {lab}"))
+        if TALK:
+            ax.set_xticks([-300, 0, 300])
         if k == 0:
-            ax.legend(frameon=False, fontsize=11, loc="upper left")
-    fig.suptitle("Where does the SLDS put its switches? Real passive trials vs data simulated from the input-driven LDS",
-                 fontsize=16, y=0.995)
+            ax.legend(frameon=False, fontsize=fs(T(11, 9.5)), loc=T("upper left", "upper right"))
+    suptitle(fig, "Where does the SLDS put its switches? Real passive trials vs data simulated from the input-driven LDS",
+                 fontsize=fs(16), y=0.995)
     save(fig, "fig4_switches")
 
 
@@ -195,23 +204,27 @@ def fig5():
     A_COL, B_COL = "#1f5fa8", "#d1495b"
 
     fig = plt.figure(figsize=(19, 5.6))
-    gs = fig.add_gridspec(1, 4, width_ratios=[1.05, 0.8, 1.1, 1.3], wspace=0.38)
+    gs = fig.add_gridspec(1, 4, width_ratios=[1.05, 0.8, 1.1, 1.3], wspace=T(0.38, 0.6))
 
     # (a) eigenvalues, real data
     ax = fig.add_subplot(gs[0])
     th = np.linspace(0, 2 * np.pi, 300)
     ax.plot(np.cos(th), np.sin(th), color="0.6", lw=1)
     for i in range(len(real)):
-        for key, c, mk, lab in [("eig_A", A_COL, "o", "regime A (pre-onset)"),
-                                ("eig_B", B_COL, "s", "regime B (onset)")]:
+        for key, c, mk, lab in [("eig_A", A_COL, "o", T("regime A (pre-onset)", "regime A")),
+                                ("eig_B", B_COL, "s", T("regime B (onset)", "regime B"))]:
             e = z[f"real{i}_{key}"]
             ax.scatter(e.real, e.imag, color=c, marker=mk, s=40, alpha=0.75, label=lab if i == 0 else None)
         e = z[f"m2_{i}_eig"]
-        ax.scatter(e.real, e.imag, color="k", marker="x", s=30, alpha=0.6, label="M2 (single LDS)" if i == 0 else None)
+        ax.scatter(e.real, e.imag, color="k", marker="x", s=30, alpha=0.6, label=T("M2 (single LDS)", "M2") if i == 0 else None)
     ax.set_xlim(0.55, 1.08); ax.set_ylim(-0.32, 0.32); ax.set_aspect("equal")
     ax.set_xlabel("Re(λ)"); ax.set_ylabel("Im(λ)")
-    ax.set_title("Eigenvalues of A (real data, 5 folds)")
-    ax.legend(frameon=False, fontsize=10, loc="lower left")
+    ax.set_title(T("Eigenvalues of A (real data, 5 folds)", "Eigenvalues"))
+    if TALK:
+        ax.legend(frameon=False, fontsize=fs(10), loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=3,
+                  handletextpad=0.1, columnspacing=0.6)
+    else:
+        ax.legend(frameon=False, fontsize=fs(10), loc="lower left")
 
     # (b) relative change in A between regimes
     ax = fig.add_subplot(gs[1])
@@ -220,10 +233,10 @@ def fig5():
         v = [r["rel_A_change"] for r in grp]
         ax.scatter(x + rng.uniform(-0.12, 0.12, len(v)), v, color=c, s=50, zorder=3)
         ax.plot([x - 0.22, x + 0.22], [np.mean(v)] * 2, color=c, lw=3)
-    ax.set_xticks([0, 1]); ax.set_xticklabels(["Real\n(5 folds)", "Null\n(10 datasets)"])
+    ax.set_xticks([0, 1]); ax.set_xticklabels([T("Real\n(5 folds)", "Real"), T("Null\n(10 datasets)", "Null")])
     ax.set_xlim(-0.5, 1.5); ax.set_ylim(0, 1)
     ax.set_ylabel("‖A_B − A_A‖ / ‖A_A‖")
-    ax.set_title("How much do the\ndynamics differ?")
+    ax.set_title(T("How much do the\ndynamics differ?", "Change in A"))
 
     # (c) decomposition of f_B - f_A in neural space
     ax = fig.add_subplot(gs[2])
@@ -233,9 +246,10 @@ def fig5():
         m = [np.mean([r["rms"][k] for r in grp]) for k, _ in terms]
         se = [np.std([r["rms"][k] for r in grp]) / np.sqrt(len(grp)) for k, _ in terms]
         ax.bar(np.arange(3) + (j - 0.5) * w, m, w, yerr=se, color=c, capsize=4, label=lab)
-    ax.set_xticks(range(3)); ax.set_xticklabels([f"{k.replace('_', ' ')}\n{f}" for k, f in terms], fontsize=11)
-    ax.set_ylabel("RMS effect on neurons\n(√count units, regime-B bins)")
-    ax.set_title("What does the switch change?")
+    ax.set_xticks(range(3))
+    ax.set_xticklabels([T(f"{k.replace('_', ' ')}\n{f}", k.replace("_", "\n")) for k, f in terms], fontsize=fs(11))
+    ax.set_ylabel(T("RMS effect on neurons\n(√count units, regime-B bins)", "RMS effect on neurons"))
+    ax.set_title(T("What does the switch change?", "What changes"))
     ax.legend(frameon=False)
 
     # (d) occupancy of regime B over time
@@ -247,8 +261,12 @@ def fig5():
                     lw=2.5, label=f"{'Real' if pref == 'real' else 'Null'} {cond}")
     ax.axvline(0, color="k", lw=1)
     ax.set_ylim(0, 1); ax.set_xlabel("Time from onset (ms)"); ax.set_ylabel("P(regime B)")
-    ax.set_title("When is regime B occupied?")
-    ax.legend(frameon=False, fontsize=10.5, loc="upper left", ncol=2)
-    fig.suptitle("The SLDS regimes differ in dynamics (A) and input gain, not just an offset — far more than in the null",
-                 fontsize=16, y=1.03)
+    ax.set_title(T("When is regime B occupied?", "Regime B occupancy"))
+    if TALK:
+        ax.legend(frameon=False, fontsize=fs(10), loc="upper center", bbox_to_anchor=(0.5, -0.2), ncol=2,
+                  columnspacing=0.8)
+    else:
+        ax.legend(frameon=False, fontsize=fs(10.5), loc="upper left", ncol=2)
+    suptitle(fig, "The SLDS regimes differ in dynamics (A) and input gain, not just an offset — far more than in the null",
+                 fontsize=fs(16), y=1.03)
     save(fig, "fig5_regimes")

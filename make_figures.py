@@ -10,7 +10,7 @@ from scipy.ndimage import gaussian_filter1d
 from sklearn.decomposition import PCA
 
 from src import data
-from src.plotting import DIRS, dir_color, direction_key, save
+from src.plotting import DIRS, T, dir_color, direction_key, fs, save, suptitle
 
 
 def fig1():
@@ -21,7 +21,7 @@ def fig1():
              ("Passive bump", P, "aligned to bump onset")]
 
     fig = plt.figure(figsize=(17, 13))
-    gs = fig.add_gridspec(4, 3, width_ratios=[1, 1, 1.15], hspace=0.45, wspace=0.32)
+    gs = fig.add_gridspec(4, 3, width_ratios=[1, 1, 1.15], hspace=T(0.45, 0.6), wspace=T(0.32, 0.45))
 
     # choose two example held-in units: most direction-tuned after onset in each condition
     post = (t > 0) & (t < 300)
@@ -53,15 +53,9 @@ def fig1():
             if c == 0:
                 ax.set_ylabel(ylabel)
             if r == 0:
-                ax.set_title(f"{title}\n({sub}, n={mask.sum()})")
+                ax.set_title(T(f"{title}\n({sub}, n={mask.sum()})", f"{title} (n={mask.sum()})"))
             if r == 3:
                 ax.set_xlabel("Time from onset (ms)")
-            if r == 0 and c == 1:
-                gc = d["go_cue_rel_ms"][P]
-                gc = gc[gc < t[-1]]
-                ax.plot(gc, np.full_like(gc, ax.get_ylim()[1] * 0.97), "|", color="0.4", ms=8)
-                ax.text(t[-1], ax.get_ylim()[1] * 0.85, f"go cue in window\n({len(gc)} trials)",
-                        ha="right", va="top", fontsize=11, color="0.3")
         # share y across conditions per row
     for r in range(4):
         axs = [fig.axes[r + 4 * c] for c in range(2)]
@@ -86,7 +80,7 @@ def fig1():
             ax.plot(z[:, 0], z[:, 1], color=dir_color(k), lw=2)
             ax.plot(*z[0, :2], "o", color=dir_color(k), ms=5, mfc="white")
             ax.plot(*z[i0, :2], "o", color=dir_color(k), ms=8, mec="k")
-        ax.set_title(f"{title}: population trajectory")
+        ax.set_title(T(f"{title}: population trajectory", f"{title}: PCA"))
         ax.set_xlabel(f"PC1 ({ve[0]:.0f}% var)"); ax.set_ylabel(f"PC2 ({ve[1]:.0f}% var)")
         pax.append(ax)
     lims = [min(a.get_xlim()[0] for a in pax), max(a.get_xlim()[1] for a in pax),
@@ -96,14 +90,15 @@ def fig1():
     pax[0].plot([], [], "o", color="0.5", mfc="white", label="−200 ms")
     pax[0].plot([], [], "o", color="0.5", mec="k", ms=8, label="onset")
     pax[0].legend(loc="lower right", frameon=False)
-    fig.suptitle("Area 2 responses to active reaches and passive bumps "
-                 f"({len(P)} trials, {sq.shape[2]} units; colour = direction)", fontsize=17, y=0.995)
+    suptitle(fig, "Area 2 responses to active reaches and passive bumps "
+                 f"({len(P)} trials, {sq.shape[2]} units; colour = direction)", fontsize=fs(17), y=0.995)
     save(fig, "fig1_data")
 
 
+from src.fig2_schematic import fig2  # noqa: E402
 from src.figs_results import fig3, fig4, fig5  # noqa: E402
 
-FIGS = {"fig1": fig1, "fig3": fig3, "fig4": fig4, "fig5": fig5}
+FIGS = {"fig1": fig1, "fig2": fig2, "fig3": fig3, "fig4": fig4, "fig5": fig5}
 
 if __name__ == "__main__":
     names = sys.argv[1:] or list(FIGS)

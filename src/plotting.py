@@ -1,4 +1,6 @@
 """Shared plotting style and helpers."""
+import os
+
 import matplotlib
 
 matplotlib.use("Agg")
@@ -7,9 +9,19 @@ import numpy as np
 
 from . import config as C
 
+# FIG_SCALE > 1 renders talk versions (bigger text, no suptitles) into figures/talk/
+SCALE = float(os.environ.get("FIG_SCALE", "1"))
+TALK = SCALE != 1.0
+
+
+def fs(size):
+    """Scale an explicit font size for talk figures."""
+    return size * SCALE
+
+
 STYLE = {
-    "font.size": 14, "axes.titlesize": 15, "axes.labelsize": 14,
-    "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 12,
+    "font.size": fs(14), "axes.titlesize": fs(15), "axes.labelsize": fs(14),
+    "xtick.labelsize": fs(12), "ytick.labelsize": fs(12), "legend.fontsize": fs(12),
     "axes.spines.top": False, "axes.spines.right": False,
     "figure.dpi": 110, "savefig.dpi": 200, "savefig.bbox": "tight",
     "pdf.fonttype": 42,
@@ -33,9 +45,21 @@ def direction_key(ax, size=0.22, loc=(0.76, 0.74)):
     return ins
 
 
+def T(report, talk):
+    """Pick the report label or the shorter talk label."""
+    return talk if TALK else report
+
+
+def suptitle(fig, text, **kw):
+    """Figure title for the report; omitted in talk versions (the slide has its own title)."""
+    if not TALK:
+        fig.suptitle(text, **kw)
+
+
 def save(fig, name):
-    C.FIG_DIR.mkdir(parents=True, exist_ok=True)
+    out = C.FIG_DIR / "talk" if TALK else C.FIG_DIR
+    out.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(C.FIG_DIR / f"{name}.{ext}")
+        fig.savefig(out / f"{name}.{ext}")
     plt.close(fig)
-    print(f"saved figures/{name}.png/.pdf")
+    print(f"saved {out.relative_to(C.ROOT)}/{name}.png/.pdf")
