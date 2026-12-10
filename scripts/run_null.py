@@ -8,8 +8,12 @@
 3. Run the identical pipeline on the simulated data: same fold split, fit M2 and M3 (K=2) with the
    same seeds and iterations, co-smoothing + forecast metrics + switch statistics on test trials.
 
-Each (dataset, model, seed) result is saved to results/null/ as soon as it finishes (resumable).
-Usage:  .env/bin/python -m scripts.run_null --datasets 0 1 2 --fold 0 --seeds 0 1 2 --num-iters 150
+The null can be run on several CV folds: each fold uses its own fitted M2 as the generator and its
+own train/test split, so null datasets are (fold, dataset) pairs. Simulation seeds are
+10_000 + 1000 * fold + dataset (fold 0 reproduces the original 10-dataset null exactly).
+
+Each (fold, dataset, model, seed) result is saved to results/null/ as soon as it finishes (resumable).
+Usage:  .env/bin/python -m scripts.run_null --datasets 0 1 2 --folds 0 1 2 3 4 --seeds 0 1 2 --num-iters 150
 """
 import src  # noqa: F401  (single-threaded BLAS)
 import argparse
@@ -47,9 +51,13 @@ def best_m2(fold):
     return tag, pickle.load(open(C.RESULTS_DIR / "cv" / "models" / f"{tag}.pkl", "rb"))
 
 
+def sim_seed(fold, dataset):
+    return 10_000 + 1000 * fold + dataset
+
+
 def simulate(model, U, seed):
-    npr.seed(10_000 + seed)
-    rng = np.random.default_rng(10_000 + seed)
+    npr.seed(seed)
+    rng = np.random.default_rng(seed)
     em = model.emissions
     Cm, dv, sig2 = em.Cs[0], em.ds[0], np.exp(em.inv_etas[0])
     counts, xs = [], []
@@ -64,7 +72,7 @@ def simulate(model, U, seed):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--datasets", nargs="+", type=int, default=list(range(10)))
-    ap.add_argument("--fold", type=int, default=0)
+    ap.add_argument("--folds", "--fold", nargs="+", type=int, default=[0], dest="folds")
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     ap.add_argument("--models", nargs="+", default=["M2", "M3"])
     ap.add_argument("--num-iters", type=int, default=150)
@@ -73,19 +81,24 @@ def main():
 
     d_real = data.load()
     folds = outer_folds(d_real)
-    tr, te = folds[a.fold]
-    src_tag, gen = best_m2(a.fold)
-    U = build_inputs(d_real, MODELS["M2"]["inputs"], force_scale_from(d_real, tr))
     onset = int(np.argmin(np.abs(d_real["t_bins"] - d_real["bin_ms"] / 2)))
     grp = np.where(d_real["passive"], "passive", "active")
-    log(f"=== run_null {vars(a)}; generator = {src_tag}")
+    log(f"=== run_null {vars(a)}")
+    for fold in a.folds:
+        run_fold(a, d_real, folds, fold, onset, grp)
 
+
+def run_fold(a, d_real, folds, fold, onset, grp):
+    tr, te = folds[fold]
+    src_tag, gen = best_m2(fold)
+    U = build_inputs(d_real, MODELS["M2"]["inputs"], force_scale_from(d_real, tr))
+    log(f"fold {fold}: generator = {src_tag}")
     for j in a.datasets:
-        sim_path = OUT / f"sim{j}_fold{a.fold}.npz"
+        sim_path = OUT / f"sim{j}_fold{fold}.npz"
         if sim_path.exists():
             z = np.load(sim_path); counts = z["counts"]
         else:
-            counts, xs = simulate(gen, U, j)
+            counts, xs = simulate(gen, U, sim_seed(fold, j))
             np.savez_compressed(sim_path, counts=counts.astype(np.int16), x=xs.astype(np.float32),
                                 generator=src_tag)
         d = dict(d_real)
@@ -94,7 +107,7 @@ def main():
         D = int(src_tag.split("_D")[1].split("_")[0])
         for m in a.models:
             for s in a.seeds:
-                tag = f"sim{j}_{m}_D{D}_fold{a.fold}_seed{s}"
+                tag = f"sim{j}_{m}_D{D}_fold{fold}_seed{s}"
                 if (OUT / f"{tag}.json").exists():
                     continue
                 t0 = time.time()
@@ -104,7 +117,7 @@ def main():
                 fc = score(rates, mus, d["counts"][te][:, onset:].astype(float),
                            d["sqrt_counts"][te][:, onset:], d["counts"][tr].mean((0, 1)), grp[te])
                 res.update({f"fc_{k}": v for k, v in fc.items()})
-                res.update(dataset=j, fold=a.fold, generator=src_tag)
+                res.update(dataset=j, fold=fold, generator=src_tag)
                 if "z_full" in extra:
                     pas = d["passive"][te]
                     res["switch_passive"] = switch_stats(extra["z_full"][pas], d["t_bins"])
