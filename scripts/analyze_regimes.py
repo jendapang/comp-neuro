@@ -101,14 +101,17 @@ def main():
         out["m2_eigs"].append(np.linalg.eigvals(m2model.dynamics.As[0]))
 
     if nsel is not None:
-        tr, te = folds[0]
-        U = build_inputs(d, MODELS["M3"]["inputs"], force_scale_from(d, tr))
-        for _, r in nsel[nsel.model == "M3"].sort_values("dataset").iterrows():
+        U_by_fold = {}
+        for _, r in nsel[nsel.model == "M3"].sort_values(["fold", "dataset"]).iterrows():
+            tr, te = folds[int(r.fold)]
+            if r.fold not in U_by_fold:
+                U_by_fold[r.fold] = build_inputs(d, MODELS["M3"]["inputs"], force_scale_from(d, tr))
+            U = U_by_fold[r.fold]
             tag = f"sim{r.dataset}_M3_D{r.D}_fold{r.fold}_seed{r.seed}"
             z = np.load(C.RESULTS_DIR / "null" / f"{tag}.npz")
             model = pickle.load(open(C.RESULTS_DIR / "null" / "models" / f"{tag}.pkl", "rb"))
             res = analyze(model, z["z_full"], z["x_full"], [U[i] for i in te], d["passive"][te], t)
-            res.update(dataset=int(r.dataset), tag=tag)
+            res.update(dataset=int(r.dataset), fold=int(r.fold), tag=tag)
             out["null"].append(res)
 
     # ---- print summary

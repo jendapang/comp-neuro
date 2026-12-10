@@ -1,5 +1,6 @@
 # Python environment and caches
 .env/
+.env
 __pycache__/
 *.pyc
 .DS_Store
@@ -13,3 +14,4 @@ results/*
 !results/summary_all_seeds.csv
 !results/summary_selected.csv
 !results/regimes.json
+!results/null_stats.json

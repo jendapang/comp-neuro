@@ -36,7 +36,10 @@ def load_null():
     if not files:
         return None, None
     nd = pd.DataFrame([json.loads(open(p).read()) for p in files])
-    sel = nd.loc[nd.groupby(["dataset", "model"]).train_elbo_per_bin.idxmax()]
+    if "fold" not in nd:
+        nd["fold"] = 0
+    # A null dataset is a (fold, dataset) pair: each fold has its own generator and split.
+    sel = nd.loc[nd.groupby(["fold", "dataset", "model"]).train_elbo_per_bin.idxmax()]
     return nd, sel
 
 
@@ -83,7 +86,7 @@ def fig3():
                    label=T("real data (5 folds)", "real (5 folds)") if i == 0 else None)
         ax.plot([i - 0.25, i + 0.01], [real.mean()] * 2, color=REAL, lw=3)
         if nsel is not None:
-            null = _paired_gain(nsel, key, "dataset")
+            null = _paired_gain(nsel, key, ["fold", "dataset"])
             if len(null):
                 lo, hi = np.percentile(null, [2.5, 97.5]) if len(null) >= 10 else (null.min(), null.max())
                 ax.add_patch(plt.Rectangle((i + 0.03, lo), 0.3, hi - lo, color=NULL, alpha=0.25, lw=0,
@@ -123,11 +126,11 @@ def fig4():
     real_ft = np.concatenate(real_ft); real_tid = np.concatenate(real_tid)
     null_ft, null_tid, null_z0 = [], [], None
     if nsel is not None:
-        for _, r in nsel[nsel.model == "M3"].sort_values("dataset").iterrows():
+        for _, r in nsel[nsel.model == "M3"].sort_values(["fold", "dataset"]).iterrows():
             z = np.load(R / "null" / f"sim{r.dataset}_M3_D{r.D}_fold{r.fold}_seed{r.seed}.npz")
             null_ft.append(first_switch_times(z["z_full"], t)); null_tid.append(z["test_idx"])
             if null_z0 is None:
-                null_z0 = (z["z_full"], z["test_idx"], int(r.dataset))
+                null_z0 = (z["z_full"], z["test_idx"], f"{int(r.dataset)} (fold {int(r.fold)})")
     fig = plt.figure(figsize=(19, 11))
     gs = fig.add_gridspec(2, 4, hspace=T(0.45, 0.6), wspace=T(0.35, 0.5))
 
@@ -165,7 +168,7 @@ def fig4():
         ax.bar(i, v, color=c, width=0.6)
     if null_ft:
         ax.scatter(np.full(len(per), 1) + np.random.default_rng(1).uniform(-0.15, 0.15, len(per)), per,
-                   color="k", s=14, zorder=3)
+                   color="k", s=14 if len(per) <= 20 else 7, alpha=1 if len(per) <= 20 else 0.6, zorder=3)
     ax.axhline(chance, color="k", ls="--", lw=1.5)
     ax.text(0.5, chance + 0.01, "chance", va="bottom", ha="center", fontsize=fs(11))
     ax.set_xticks(range(len(vals))); ax.set_xticklabels([v[0] for v in vals])
@@ -233,7 +236,7 @@ def fig5():
         v = [r["rel_A_change"] for r in grp]
         ax.scatter(x + rng.uniform(-0.12, 0.12, len(v)), v, color=c, s=50, zorder=3)
         ax.plot([x - 0.22, x + 0.22], [np.mean(v)] * 2, color=c, lw=3)
-    ax.set_xticks([0, 1]); ax.set_xticklabels([T("Real\n(5 folds)", "Real"), T("Null\n(10 datasets)", "Null")])
+    ax.set_xticks([0, 1]); ax.set_xticklabels([T("Real\n(5 folds)", "Real"), T(f"Null\n({len(null)} datasets)", "Null")])
     ax.set_xlim(-0.5, 1.5); ax.set_ylim(0, 1)
     ax.set_ylabel("‖A_B − A_A‖ / ‖A_A‖")
     ax.set_title(T("How much do the\ndynamics differ?", "Change in A"))

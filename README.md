@@ -14,6 +14,13 @@ conda create -p .env python=3.10 -y
 .env/bin/python -m pip install --no-build-isolation -r requirements.txt
 ```
 
+Troubleshooting:
+- If pip reports `ResolutionImpossible` (nlb-tools 0.0.4 pins `pandas<=1.3.4`), install everything
+  except `nlb-tools` from `requirements.txt`, then `.env/bin/python -m pip install --no-deps nlb-tools==0.0.4`.
+- If building `ssm` fails with clang errors and the repo path contains a space (e.g. macOS
+  "Application Support"), create the env at a path without spaces and symlink it:
+  `conda create -p /tmp/env310 python=3.10 -y && ln -s /tmp/env310 .env`.
+
 Data: download `sub-Han_desc-train_behavior+ecephys.nwb` from
 [DANDI 000127](https://dandiarchive.org/dandiset/000127) and put it (or a symlink to it) in `data/`.
 
@@ -34,13 +41,19 @@ done; wait
 # 3. Onset-forecast metric for every saved model (~5 min)
 .env/bin/python -m scripts.run_forecast
 
-# 4. Synthetic null: 10 datasets simulated from M2 (fold 0) (~35 min)
+# 4. Synthetic null: 10 datasets simulated from each fold's best M2, all 5 folds = 50 datasets
+#    (each fold uses its own generator and split; fold 0 reproduces the original 10-dataset null)
 for j in 0 1 2 3 4 5 6 7 8 9; do
-  .env/bin/python -m scripts.run_null --datasets $j --fold 0 --seeds 0 1 2 --num-iters 150 &
+  .env/bin/python -m scripts.run_null --datasets $j --folds 0 1 2 3 4 --seeds 0 1 2 --num-iters 150 &
 done; wait
 
-# 5. Tables and figures (no fitting)
+# 5. Regime comparison (real vs null): refit/pickle the selected null SLDS, then analyse
+.env/bin/python -m scripts.refit_null_models --datasets 0 1 2 3 4 5 6 7 8 9
+.env/bin/python -m scripts.analyze_regimes
+
+# 6. Tables, null p-values and figures (no fitting)
 .env/bin/python -m scripts.summarize
+.env/bin/python -m scripts.null_stats
 .env/bin/python make_figures.py
 ```
 
