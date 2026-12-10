@@ -33,9 +33,12 @@ interrupted and resumed. Approximate times are with 5–10 parallel processes on
 # 1. Align, bin, apply exclusions; prints the data summary (~1 min)
 .env/bin/python -m scripts.prepare_data
 
-# 2. Cross-validated fits, M0–M3 (inner D selection, 3 seeds, 150 EM iterations) (~45 min)
+# 2. Cross-validated fits, M0–M3 (D = 6 latent dims, 3 seeds, 150 EM iterations) (~45 min)
+#    The committed results use D = 6 in every fold. Note: inner-validation D selection
+#    (--select-D, over D in {2,4,6,8}) at 150 iterations picks D = 8 in every fold
+#    (fold 0: D6 0.118 vs D8 0.128 bits/spike), so --select-D does NOT reproduce these results.
 for f in 0 1 2 3 4; do
-  .env/bin/python -m scripts.run_cv --models M0 M1 M2 M3 M3_K3 --folds $f --seeds 0 1 2 --select-D --num-iters 150 &
+  .env/bin/python -m scripts.run_cv --models M0 M1 M2 M3 M3_K3 --folds $f --seeds 0 1 2 --D 6 --num-iters 150 &
 done; wait
 
 # 3. Onset-forecast metric for every saved model (~5 min)
