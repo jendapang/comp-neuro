@@ -14,6 +14,13 @@ conda create -p .env python=3.10 -y
 .env/bin/python -m pip install --no-build-isolation -r requirements.txt
 ```
 
+Troubleshooting:
+- If pip reports `ResolutionImpossible` (nlb-tools 0.0.4 pins `pandas<=1.3.4`), install everything
+  except `nlb-tools` from `requirements.txt`, then `.env/bin/python -m pip install --no-deps nlb-tools==0.0.4`.
+- If building `ssm` fails with clang errors and the repo path contains a space (e.g. macOS
+  "Application Support"), create the env at a path without spaces and symlink it:
+  `conda create -p /tmp/env310 python=3.10 -y && ln -s /tmp/env310 .env`.
+
 Data: download `sub-Han_desc-train_behavior+ecephys.nwb` from
 [DANDI 000127](https://dandiarchive.org/dandiset/000127) and put it (or a symlink to it) in `data/`.
 

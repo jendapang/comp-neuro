@@ -1,5 +1,6 @@
 # Python environment and caches
 .env/
+.env
 __pycache__/
 *.pyc
 .DS_Store

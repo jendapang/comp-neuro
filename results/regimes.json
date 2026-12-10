@@ -96,6 +96,7 @@
    "max_abs_eig_A": 0.9738348756434324,
    "max_abs_eig_B": 0.9897077241328068,
    "dataset": 0,
+   "fold": 0,
    "tag": "sim0_M3_D6_fold0_seed0"
   },
   {
@@ -112,6 +113,7 @@
    "max_abs_eig_A": 0.973099216625995,
    "max_abs_eig_B": 0.9743063754151337,
    "dataset": 1,
+   "fold": 0,
    "tag": "sim1_M3_D6_fold0_seed0"
   },
   {
@@ -128,6 +130,7 @@
    "max_abs_eig_A": 0.9733083016104289,
    "max_abs_eig_B": 0.9849428729409437,
    "dataset": 2,
+   "fold": 0,
    "tag": "sim2_M3_D6_fold0_seed2"
   },
   {
@@ -144,6 +147,7 @@
    "max_abs_eig_A": 0.9355525228097424,
    "max_abs_eig_B": 0.9809893548399004,
    "dataset": 3,
+   "fold": 0,
    "tag": "sim3_M3_D6_fold0_seed2"
   },
   {
@@ -160,6 +164,7 @@
    "max_abs_eig_A": 0.9692159904713672,
    "max_abs_eig_B": 0.9925337813034086,
    "dataset": 4,
+   "fold": 0,
    "tag": "sim4_M3_D6_fold0_seed2"
   },
   {
@@ -176,6 +181,7 @@
    "max_abs_eig_A": 0.9880862683793206,
    "max_abs_eig_B": 0.9835982663773241,
    "dataset": 5,
+   "fold": 0,
    "tag": "sim5_M3_D6_fold0_seed2"
   },
   {
@@ -192,6 +198,7 @@
    "max_abs_eig_A": 0.9624125802528222,
    "max_abs_eig_B": 1.0001479786273646,
    "dataset": 6,
+   "fold": 0,
    "tag": "sim6_M3_D6_fold0_seed2"
   },
   {
@@ -208,6 +215,7 @@
    "max_abs_eig_A": 0.9690032237848341,
    "max_abs_eig_B": 0.9898161472215938,
    "dataset": 7,
+   "fold": 0,
    "tag": "sim7_M3_D6_fold0_seed0"
   },
   {
@@ -224,6 +232,7 @@
    "max_abs_eig_A": 0.9798153544323533,
    "max_abs_eig_B": 0.9863686627240097,
    "dataset": 8,
+   "fold": 0,
    "tag": "sim8_M3_D6_fold0_seed2"
   },
   {
@@ -240,7 +249,688 @@
    "max_abs_eig_A": 0.9479382479556628,
    "max_abs_eig_B": 0.9393496415818844,
    "dataset": 9,
+   "fold": 0,
    "tag": "sim9_M3_D6_fold0_seed2"
+  },
+  {
+   "rms": {
+    "dynamics": 0.007066909070336028,
+    "input_gain": 0.012275212335893354,
+    "offset": 0.003514520298624598,
+    "total": 0.013737845409527952,
+    "step": 0.15404671023494268
+   },
+   "n_bins_B": 911,
+   "rel_A_change": 0.07288441109864327,
+   "fixed_point_shift_neural": 0.004097584464107676,
+   "max_abs_eig_A": 0.9500143233184245,
+   "max_abs_eig_B": 0.9035507639559808,
+   "dataset": 0,
+   "fold": 1,
+   "tag": "sim0_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.007325619430919374,
+    "input_gain": 0.007202707803513178,
+    "offset": 0.001203903384410893,
+    "total": 0.010056864470488954,
+    "step": 0.14652610930998375
+   },
+   "n_bins_B": 379,
+   "rel_A_change": 0.04323202304072846,
+   "fixed_point_shift_neural": 0.006196498780985173,
+   "max_abs_eig_A": 0.9691058408361564,
+   "max_abs_eig_B": 0.9601942643099187,
+   "dataset": 1,
+   "fold": 1,
+   "tag": "sim1_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.008408892307367313,
+    "input_gain": 0.013751701982376923,
+    "offset": 0.005633204245851109,
+    "total": 0.015908512511667083,
+    "step": 0.1471194552903549
+   },
+   "n_bins_B": 787,
+   "rel_A_change": 0.06272272849992921,
+   "fixed_point_shift_neural": 0.00815805923523341,
+   "max_abs_eig_A": 0.9718190530673235,
+   "max_abs_eig_B": 0.9669914510517551,
+   "dataset": 2,
+   "fold": 1,
+   "tag": "sim2_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.01840495550438346,
+    "input_gain": 0.010084862357734843,
+    "offset": 0.15728548845293977,
+    "total": 0.16573078399683625,
+    "step": 0.1772966936334969
+   },
+   "n_bins_B": 721,
+   "rel_A_change": 0.31737120786281614,
+   "fixed_point_shift_neural": 0.17113467475658978,
+   "max_abs_eig_A": 0.9751316737609228,
+   "max_abs_eig_B": 0.970013852317825,
+   "dataset": 3,
+   "fold": 1,
+   "tag": "sim3_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.014928812792937176,
+    "input_gain": 0.011194050519647631,
+    "offset": 0.16043641238822656,
+    "total": 0.1649940857170714,
+    "step": 0.17454659470202827
+   },
+   "n_bins_B": 743,
+   "rel_A_change": 0.2383445846797369,
+   "fixed_point_shift_neural": 0.1843215533692859,
+   "max_abs_eig_A": 0.9817803635539244,
+   "max_abs_eig_B": 0.9212048312738373,
+   "dataset": 4,
+   "fold": 1,
+   "tag": "sim4_M3_D6_fold1_seed1"
+  },
+  {
+   "rms": {
+    "dynamics": 0.016529715071349368,
+    "input_gain": 0.013104321801443325,
+    "offset": 0.16010727840578426,
+    "total": 0.16842777638319745,
+    "step": 0.1883974763185548
+   },
+   "n_bins_B": 756,
+   "rel_A_change": 0.2154794923886385,
+   "fixed_point_shift_neural": 0.18136902592873125,
+   "max_abs_eig_A": 0.9665434769966452,
+   "max_abs_eig_B": 0.9832849582042126,
+   "dataset": 5,
+   "fold": 1,
+   "tag": "sim5_M3_D6_fold1_seed2"
+  },
+  {
+   "rms": {
+    "dynamics": 0.008993198891076573,
+    "input_gain": 0.009459827485181739,
+    "offset": 0.003652567274874854,
+    "total": 0.013513922326446496,
+    "step": 0.14037875717557907
+   },
+   "n_bins_B": 384,
+   "rel_A_change": 0.06112081385268717,
+   "fixed_point_shift_neural": 0.019298939646967616,
+   "max_abs_eig_A": 0.9748315125189185,
+   "max_abs_eig_B": 0.9601559029290115,
+   "dataset": 6,
+   "fold": 1,
+   "tag": "sim6_M3_D6_fold1_seed1"
+  },
+  {
+   "rms": {
+    "dynamics": 0.0050450176301734375,
+    "input_gain": 0.011434966982011454,
+    "offset": 0.0012204536079926567,
+    "total": 0.012531107447901547,
+    "step": 0.14725626415674492
+   },
+   "n_bins_B": 705,
+   "rel_A_change": 0.03950930248101867,
+   "fixed_point_shift_neural": 0.03635955051804746,
+   "max_abs_eig_A": 0.9599377710735727,
+   "max_abs_eig_B": 0.9755373578998606,
+   "dataset": 7,
+   "fold": 1,
+   "tag": "sim7_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.018308123141877287,
+    "input_gain": 0.013421422727512398,
+    "offset": 0.1588054377233606,
+    "total": 0.16703032526071912,
+    "step": 0.1870760313965941
+   },
+   "n_bins_B": 729,
+   "rel_A_change": 0.19518579898792554,
+   "fixed_point_shift_neural": 0.17226910317168836,
+   "max_abs_eig_A": 0.9677119977936757,
+   "max_abs_eig_B": 0.9086190356525399,
+   "dataset": 8,
+   "fold": 1,
+   "tag": "sim8_M3_D6_fold1_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.022226118848592227,
+    "input_gain": 0.009187518932855097,
+    "offset": 0.160183789964211,
+    "total": 0.16935418533977806,
+    "step": 0.18449838750643713
+   },
+   "n_bins_B": 730,
+   "rel_A_change": 0.299580967143818,
+   "fixed_point_shift_neural": 0.19040120901028443,
+   "max_abs_eig_A": 0.9879250831235302,
+   "max_abs_eig_B": 0.938875844034885,
+   "dataset": 9,
+   "fold": 1,
+   "tag": "sim9_M3_D6_fold1_seed1"
+  },
+  {
+   "rms": {
+    "dynamics": 0.0033412010827886473,
+    "input_gain": 0.007528313567600539,
+    "offset": 0.002272374523717188,
+    "total": 0.008067171609810977,
+    "step": 0.1296565817776715
+   },
+   "n_bins_B": 999,
+   "rel_A_change": 0.03215420271762792,
+   "fixed_point_shift_neural": 0.049577032267284556,
+   "max_abs_eig_A": 0.9812076057613431,
+   "max_abs_eig_B": 0.989069775281926,
+   "dataset": 0,
+   "fold": 2,
+   "tag": "sim0_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.008177118160031529,
+    "input_gain": 0.013174748896050891,
+    "offset": 0.006561970762214509,
+    "total": 0.016621120073154815,
+    "step": 0.14824554607057228
+   },
+   "n_bins_B": 355,
+   "rel_A_change": 0.064243732921029,
+   "fixed_point_shift_neural": 0.12758882993193388,
+   "max_abs_eig_A": 0.9734894611837093,
+   "max_abs_eig_B": 0.9907234561145031,
+   "dataset": 1,
+   "fold": 2,
+   "tag": "sim1_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.009315621989800276,
+    "input_gain": 0.014958214287645738,
+    "offset": 0.003516890617995927,
+    "total": 0.017823771061418688,
+    "step": 0.13245303647703724
+   },
+   "n_bins_B": 644,
+   "rel_A_change": 0.05540984600479155,
+   "fixed_point_shift_neural": 0.25791255649250994,
+   "max_abs_eig_A": 0.9733008056711345,
+   "max_abs_eig_B": 0.9957274085158871,
+   "dataset": 2,
+   "fold": 2,
+   "tag": "sim2_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.007139569152314063,
+    "input_gain": 0.009791912379635762,
+    "offset": 0.0038736668200162177,
+    "total": 0.012632835430385703,
+    "step": 0.14704274082245686
+   },
+   "n_bins_B": 803,
+   "rel_A_change": 0.061031761214230026,
+   "fixed_point_shift_neural": 0.05136223614641798,
+   "max_abs_eig_A": 0.9463355805789115,
+   "max_abs_eig_B": 0.9790263165466495,
+   "dataset": 3,
+   "fold": 2,
+   "tag": "sim3_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.011152622406018057,
+    "input_gain": 0.008342619381043196,
+    "offset": 0.009604625888864645,
+    "total": 0.01404810646084451,
+    "step": 0.13142844330012515
+   },
+   "n_bins_B": 502,
+   "rel_A_change": 0.06900364280740298,
+   "fixed_point_shift_neural": 0.32930771499046196,
+   "max_abs_eig_A": 0.9886609575842016,
+   "max_abs_eig_B": 0.9971622288079008,
+   "dataset": 4,
+   "fold": 2,
+   "tag": "sim4_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.005799394971824485,
+    "input_gain": 0.00921755042094083,
+    "offset": 0.003426656820873158,
+    "total": 0.010422706840918085,
+    "step": 0.12980058212481366
+   },
+   "n_bins_B": 1098,
+   "rel_A_change": 0.0329664706523016,
+   "fixed_point_shift_neural": 0.010457256643100996,
+   "max_abs_eig_A": 0.9769886443691252,
+   "max_abs_eig_B": 0.9824284712792682,
+   "dataset": 5,
+   "fold": 2,
+   "tag": "sim5_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.01075991742385233,
+    "input_gain": 0.011215184319404324,
+    "offset": 0.1622177940067718,
+    "total": 0.1652072759931602,
+    "step": 0.18973716724257692
+   },
+   "n_bins_B": 728,
+   "rel_A_change": 0.11745149816771214,
+   "fixed_point_shift_neural": 1.7494554857298528,
+   "max_abs_eig_A": 0.9994055656438336,
+   "max_abs_eig_B": 0.9829663230329392,
+   "dataset": 6,
+   "fold": 2,
+   "tag": "sim6_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.002896379998954703,
+    "input_gain": 0.01044132930786361,
+    "offset": 0.002795211187031103,
+    "total": 0.01079672495430581,
+    "step": 0.13857840786260361
+   },
+   "n_bins_B": 616,
+   "rel_A_change": 0.014393904009468142,
+   "fixed_point_shift_neural": 0.02547389422593439,
+   "max_abs_eig_A": 0.9775582446209101,
+   "max_abs_eig_B": 0.9833702463413578,
+   "dataset": 7,
+   "fold": 2,
+   "tag": "sim7_M3_D6_fold2_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.015342904761627375,
+    "input_gain": 0.030418327738204458,
+    "offset": 0.1602126071265323,
+    "total": 0.16389022123864988,
+    "step": 0.17021644350447018
+   },
+   "n_bins_B": 760,
+   "rel_A_change": 0.34787307207042006,
+   "fixed_point_shift_neural": 0.17903487783062508,
+   "max_abs_eig_A": 0.9927558721963511,
+   "max_abs_eig_B": 0.9799483008824665,
+   "dataset": 8,
+   "fold": 2,
+   "tag": "sim8_M3_D6_fold2_seed2"
+  },
+  {
+   "rms": {
+    "dynamics": 0.011278918910730688,
+    "input_gain": 0.0072256270800841885,
+    "offset": 0.005850430536332548,
+    "total": 0.010309812917517704,
+    "step": 0.1306337466441217
+   },
+   "n_bins_B": 512,
+   "rel_A_change": 0.05550681459028179,
+   "fixed_point_shift_neural": 0.22062846727903482,
+   "max_abs_eig_A": 0.9770396232590023,
+   "max_abs_eig_B": 1.0041017938101968,
+   "dataset": 9,
+   "fold": 2,
+   "tag": "sim9_M3_D6_fold2_seed1"
+  },
+  {
+   "rms": {
+    "dynamics": 0.008011391958213215,
+    "input_gain": 0.013570020983806826,
+    "offset": 0.011610119917535284,
+    "total": 0.01781784208479016,
+    "step": 0.14361162822139695
+   },
+   "n_bins_B": 456,
+   "rel_A_change": 0.07512807292102054,
+   "fixed_point_shift_neural": 0.5186444443843851,
+   "max_abs_eig_A": 0.9829258221848912,
+   "max_abs_eig_B": 0.9980605924379068,
+   "dataset": 0,
+   "fold": 3,
+   "tag": "sim0_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.009030743009542232,
+    "input_gain": 0.011117774540455191,
+    "offset": 0.003443966252614134,
+    "total": 0.01514120080057497,
+    "step": 0.1461074576190538
+   },
+   "n_bins_B": 829,
+   "rel_A_change": 0.06332881288254116,
+   "fixed_point_shift_neural": 0.028341370031279404,
+   "max_abs_eig_A": 0.9700631106365591,
+   "max_abs_eig_B": 0.9840644296335914,
+   "dataset": 1,
+   "fold": 3,
+   "tag": "sim1_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.0020951327429220203,
+    "input_gain": 0.0041632775401659475,
+    "offset": 0.00343178450911626,
+    "total": 0.005198170115721755,
+    "step": 0.14654995323670614
+   },
+   "n_bins_B": 826,
+   "rel_A_change": 0.016143806654495396,
+   "fixed_point_shift_neural": 0.005603390608740224,
+   "max_abs_eig_A": 0.9877856043351699,
+   "max_abs_eig_B": 0.9882014274103247,
+   "dataset": 2,
+   "fold": 3,
+   "tag": "sim2_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.013399326236392055,
+    "input_gain": 0.012109493880062504,
+    "offset": 0.16282531402349668,
+    "total": 0.16783853738370985,
+    "step": 0.18628532699417688
+   },
+   "n_bins_B": 759,
+   "rel_A_change": 0.1481755978767618,
+   "fixed_point_shift_neural": 0.25730061500701545,
+   "max_abs_eig_A": 0.9961968138283428,
+   "max_abs_eig_B": 0.9725622234047033,
+   "dataset": 3,
+   "fold": 3,
+   "tag": "sim3_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.007380036384544308,
+    "input_gain": 0.011526692987798627,
+    "offset": 0.006257027767652854,
+    "total": 0.014683035426078588,
+    "step": 0.12619052842509823
+   },
+   "n_bins_B": 380,
+   "rel_A_change": 0.06715712358328434,
+   "fixed_point_shift_neural": 0.1281256872888538,
+   "max_abs_eig_A": 0.953023351433497,
+   "max_abs_eig_B": 0.9910878836185968,
+   "dataset": 4,
+   "fold": 3,
+   "tag": "sim4_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.003956178214062202,
+    "input_gain": 0.0048968242908994895,
+    "offset": 0.0013917026109788106,
+    "total": 0.005925717323020608,
+    "step": 0.13043426413452552
+   },
+   "n_bins_B": 1063,
+   "rel_A_change": 0.029155417677284697,
+   "fixed_point_shift_neural": 0.030788138707721468,
+   "max_abs_eig_A": 0.9870865115131106,
+   "max_abs_eig_B": 0.9904894464424533,
+   "dataset": 5,
+   "fold": 3,
+   "tag": "sim5_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.007533693658329007,
+    "input_gain": 0.015203877018540644,
+    "offset": 0.007339073720744928,
+    "total": 0.020329765481543628,
+    "step": 0.13422329759549784
+   },
+   "n_bins_B": 840,
+   "rel_A_change": 0.059536328237985776,
+   "fixed_point_shift_neural": 0.18714120386100944,
+   "max_abs_eig_A": 0.9664464701136359,
+   "max_abs_eig_B": 0.995703514062211,
+   "dataset": 6,
+   "fold": 3,
+   "tag": "sim6_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.014886880335764803,
+    "input_gain": 0.011941736442866741,
+    "offset": 0.1616004428417156,
+    "total": 0.16857919680557465,
+    "step": 0.19195896959636857
+   },
+   "n_bins_B": 786,
+   "rel_A_change": 0.24030803734477058,
+   "fixed_point_shift_neural": 0.17806731215809118,
+   "max_abs_eig_A": 0.9830888486160787,
+   "max_abs_eig_B": 0.9571712560278172,
+   "dataset": 7,
+   "fold": 3,
+   "tag": "sim7_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.00852710100909221,
+    "input_gain": 0.008648060744401399,
+    "offset": 0.005600496070997112,
+    "total": 0.014974383941389639,
+    "step": 0.12902794192587588
+   },
+   "n_bins_B": 904,
+   "rel_A_change": 0.04741679896091397,
+   "fixed_point_shift_neural": 0.03640834194445596,
+   "max_abs_eig_A": 0.9634996039404303,
+   "max_abs_eig_B": 0.9805893326027464,
+   "dataset": 8,
+   "fold": 3,
+   "tag": "sim8_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.0012404601427969263,
+    "input_gain": 0.0006257549276729952,
+    "offset": 0.001307150823853445,
+    "total": 0.001695107633968838,
+    "step": 0.12346525479733764
+   },
+   "n_bins_B": 1260,
+   "rel_A_change": 0.008635613216299406,
+   "fixed_point_shift_neural": 0.005279474816252158,
+   "max_abs_eig_A": 0.9867695160110345,
+   "max_abs_eig_B": 0.9883324713207338,
+   "dataset": 9,
+   "fold": 3,
+   "tag": "sim9_M3_D6_fold3_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.014712831655321794,
+    "input_gain": 0.015482537284629623,
+    "offset": 0.16149052446215578,
+    "total": 0.16737951064604187,
+    "step": 0.189762057390509
+   },
+   "n_bins_B": 735,
+   "rel_A_change": 0.22632309659783084,
+   "fixed_point_shift_neural": 0.17710279694411388,
+   "max_abs_eig_A": 0.984232982456035,
+   "max_abs_eig_B": 0.9895575526759643,
+   "dataset": 0,
+   "fold": 4,
+   "tag": "sim0_M3_D6_fold4_seed1"
+  },
+  {
+   "rms": {
+    "dynamics": 0.01072879496898639,
+    "input_gain": 0.012724189972141043,
+    "offset": 0.006328302595207822,
+    "total": 0.016693556597373926,
+    "step": 0.14727545833460012
+   },
+   "n_bins_B": 570,
+   "rel_A_change": 0.07308609699263056,
+   "fixed_point_shift_neural": 0.13661129511413359,
+   "max_abs_eig_A": 0.9737777136520679,
+   "max_abs_eig_B": 0.9934484604007008,
+   "dataset": 1,
+   "fold": 4,
+   "tag": "sim1_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.01741412334248671,
+    "input_gain": 0.039837970697726086,
+    "offset": 0.1610801960601369,
+    "total": 0.1646898912121517,
+    "step": 0.19052937172160636
+   },
+   "n_bins_B": 741,
+   "rel_A_change": 0.3230255396503605,
+   "fixed_point_shift_neural": 0.2795391721649095,
+   "max_abs_eig_A": 0.9967742804878015,
+   "max_abs_eig_B": 0.9603115165031688,
+   "dataset": 2,
+   "fold": 4,
+   "tag": "sim2_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.012189015749662966,
+    "input_gain": 0.016388028641947786,
+    "offset": 0.008871995062914827,
+    "total": 0.020862779501377854,
+    "step": 0.14815996968796838
+   },
+   "n_bins_B": 426,
+   "rel_A_change": 0.1294732805157153,
+   "fixed_point_shift_neural": 0.19365623892162384,
+   "max_abs_eig_A": 0.9440601781081168,
+   "max_abs_eig_B": 0.993189274993442,
+   "dataset": 3,
+   "fold": 4,
+   "tag": "sim3_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.012937596396195182,
+    "input_gain": 0.016217602022471675,
+    "offset": 0.012654908388299975,
+    "total": 0.021614450910674623,
+    "step": 0.15101629387506452
+   },
+   "n_bins_B": 929,
+   "rel_A_change": 0.08619538153604195,
+   "fixed_point_shift_neural": 0.18873675078364974,
+   "max_abs_eig_A": 0.9450641318362103,
+   "max_abs_eig_B": 0.9916095656742155,
+   "dataset": 4,
+   "fold": 4,
+   "tag": "sim4_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.013389003094185416,
+    "input_gain": 0.012024185040687804,
+    "offset": 0.1615506309881611,
+    "total": 0.16632947446006316,
+    "step": 0.17966361333343064
+   },
+   "n_bins_B": 716,
+   "rel_A_change": 0.211512547384585,
+   "fixed_point_shift_neural": 0.18734513966991634,
+   "max_abs_eig_A": 0.9846394100517377,
+   "max_abs_eig_B": 0.9727895019127273,
+   "dataset": 5,
+   "fold": 4,
+   "tag": "sim5_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.004140445885101157,
+    "input_gain": 0.015236065517031602,
+    "offset": 0.009405382687852152,
+    "total": 0.01793046825094218,
+    "step": 0.14816371967468026
+   },
+   "n_bins_B": 716,
+   "rel_A_change": 0.05158169107264086,
+   "fixed_point_shift_neural": 0.03776516152112866,
+   "max_abs_eig_A": 0.9881986326023515,
+   "max_abs_eig_B": 0.9728103128693303,
+   "dataset": 6,
+   "fold": 4,
+   "tag": "sim6_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.017726721802727396,
+    "input_gain": 0.013602019485374968,
+    "offset": 0.16008110692290695,
+    "total": 0.16681821306391295,
+    "step": 0.19047664506790088
+   },
+   "n_bins_B": 773,
+   "rel_A_change": 0.25937932690879556,
+   "fixed_point_shift_neural": 0.15445588538178762,
+   "max_abs_eig_A": 1.0076521410410189,
+   "max_abs_eig_B": 0.971304800582223,
+   "dataset": 7,
+   "fold": 4,
+   "tag": "sim7_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.015947355610312464,
+    "input_gain": 0.014226137277353888,
+    "offset": 0.010011118206103616,
+    "total": 0.019022051889448784,
+    "step": 0.1457944536666471
+   },
+   "n_bins_B": 647,
+   "rel_A_change": 0.09080988758216495,
+   "fixed_point_shift_neural": 0.331699335798186,
+   "max_abs_eig_A": 0.9678965110543526,
+   "max_abs_eig_B": 0.9969762124134058,
+   "dataset": 8,
+   "fold": 4,
+   "tag": "sim8_M3_D6_fold4_seed0"
+  },
+  {
+   "rms": {
+    "dynamics": 0.010055394333077,
+    "input_gain": 0.011068984218528938,
+    "offset": 0.0028406338214768106,
+    "total": 0.0143563201972201,
+    "step": 0.14209092687268557
+   },
+   "n_bins_B": 1089,
+   "rel_A_change": 0.05670635611882497,
+   "fixed_point_shift_neural": 0.03318819889373892,
+   "max_abs_eig_A": 0.9652300749264882,
+   "max_abs_eig_B": 0.9883182304897493,
+   "dataset": 9,
+   "fold": 4,
+   "tag": "sim9_M3_D6_fold4_seed0"
   }
  ]
 }
