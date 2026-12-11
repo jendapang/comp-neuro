@@ -35,7 +35,8 @@ interrupted and resumed. Approximate times are with 5–10 parallel processes on
 # 2. Cross-validated fits, M0–M3 (D = 6 latent dims, 3 seeds, 150 EM iterations) (~45 min)
 #    The committed results use D = 6 in every fold. Note: inner-validation D selection
 #    (--select-D, over D in {2,4,6,8}) at 150 iterations picks D = 8 in every fold
-#    (fold 0: D6 0.118 vs D8 0.128 bits/spike), so --select-D does NOT reproduce these results.
+#    (fold 0: D6 0.118 vs D8 0.128 bits/spike), so --select-D does NOT reproduce these results
+#    (the D = 8 ladder is run separately as a robustness check in step 7).
 for f in 0 1 2 3 4; do
   .env/bin/python -m scripts.run_cv --models M0 M1 M2 M3 M3_K3 --folds $f --seeds 0 1 2 --D 6 --num-iters 150 &
 done; wait
@@ -57,6 +58,16 @@ done; wait
 .env/bin/python -m scripts.summarize
 .env/bin/python -m scripts.null_stats
 .env/bin/python make_figures.py
+
+# 7. (Optional, ~1 h) Robustness check at the nested-selected D: inner-validation selection over
+#    D in {2,4,6,8} picks D = 8 in every fold; refit the whole ladder there, in a separate
+#    results folder, then forecast and summarise (the report's robustness section; writes
+#    results/summary_D8_*.csv)
+for f in 0 1 2 3 4; do
+  .env/bin/python -m scripts.run_cv --models M0 M1 M2 M3 M3_K3 --folds $f --seeds 0 1 2 --select-D --num-iters 150 --out robustness_D8/cv &
+done; wait
+.env/bin/python -m scripts.run_forecast --cv robustness_D8/cv --out robustness_D8/forecast
+.env/bin/python -m scripts.summarize --cv robustness_D8/cv --forecast robustness_D8/forecast --tag D8
 ```
 
 ## Figures
@@ -65,6 +76,11 @@ done; wait
 (`make_figures.py fig3` makes one figure). Output goes to `figures/` (PNG + PDF);
 `FIG_SCALE=1.45 .env/bin/python make_figures.py` writes the larger-text talk versions to `figures/talk/`.
 Fitted models and per-fit outputs are not committed, so figures 3–5 need steps 2–5 to have been run first.
+
+Reproducibility: fits, co-smoothing scores, LDS forecasts, the synthetic null and the regime
+analysis are deterministic given the seeds. SLDS forecast scores from `run_forecast` (M3, M3_K3)
+vary slightly between runs (about ±0.002 bits/spike on 5-fold means), because ssm initialises
+the pre-onset posterior with an unseeded random draw; conclusions do not depend on this.
 
 | Figure | Content | Code | Needs (steps above) |
 |---|---|---|---|

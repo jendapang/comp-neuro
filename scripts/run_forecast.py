@@ -1,7 +1,7 @@
 """Compute the onset-forecast metric for every saved CV model (results/cv/models/*.pkl).
 
 Writes results/forecast/<tag>.json (skips existing) plus a PSTH reference per fold.
-Usage:  .env/bin/python -m scripts.run_forecast [--pattern 'M2_*']
+Usage:  .env/bin/python -m scripts.run_forecast [--pattern 'M2_*'] [--cv cv --out forecast]
 """
 import src  # noqa: F401  (single-threaded BLAS)
 import argparse
@@ -21,10 +21,15 @@ OUT = C.RESULTS_DIR / "forecast"
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--pattern", default="*")
     ap.add_argument("--n-samples", type=int, default=200)
+    ap.add_argument("--cv", default="cv", help="folder of CV fits under results/ (default: cv)")
+    ap.add_argument("--out", default="forecast", help="output folder under results/ (default: forecast)")
     a = ap.parse_args()
+    OUT = C.RESULTS_DIR / a.out
+    cv_dir = C.RESULTS_DIR / a.cv
     OUT.mkdir(parents=True, exist_ok=True)
     d = data.load()
     folds = outer_folds(d)
@@ -44,12 +49,12 @@ def main():
         p.write_text(json.dumps(res, indent=1))
         print(f"PSTH fold{f}: {res['bits_per_spike']:.4f} (passive {res['bits_per_spike_passive']:.4f})")
 
-    for mp in sorted((C.RESULTS_DIR / "cv" / "models").glob(f"{a.pattern}.pkl")):
+    for mp in sorted((cv_dir / "models").glob(f"{a.pattern}.pkl")):
         tag = mp.stem
         p = OUT / f"{tag}.json"
         if p.exists():
             continue
-        meta = json.loads((C.RESULTS_DIR / "cv" / f"{tag}.json").read_text())
+        meta = json.loads((cv_dir / f"{tag}.json").read_text())
         f = meta["fold"]; tr, te = folds[f]
         model = pickle.load(open(mp, "rb"))
         U = build_inputs(d, MODELS[meta["model"]]["inputs"], force_scale_from(d, tr))

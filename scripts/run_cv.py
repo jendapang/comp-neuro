@@ -6,6 +6,7 @@ existing results are skipped, so the script can be interrupted and resumed.
 Examples
   .env/bin/python -m scripts.run_cv --models M0 M1 M2 --folds 0 --seeds 0 --D 4
   .env/bin/python -m scripts.run_cv --models M0 M1 M2 --folds 0 1 2 3 4 --seeds 0 1 2 --select-D
+  .env/bin/python -m scripts.run_cv ... --select-D --out robustness_D8/cv   # separate results folder
 """
 import src  # noqa: F401  (sets single-threaded BLAS before numpy loads)
 import argparse
@@ -92,6 +93,7 @@ def select_D(d, fold, train_idx, Ds, seeds, num_iters):
 
 
 def main():
+    global OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["M0", "M1", "M2"])
     ap.add_argument("--folds", nargs="+", type=int, default=list(range(5)))
@@ -102,7 +104,9 @@ def main():
     ap.add_argument("--select-seeds", nargs="+", type=int, default=[0, 1])
     ap.add_argument("--num-iters", type=int, default=50)
     ap.add_argument("--feedthrough", action="store_true")
+    ap.add_argument("--out", default="cv", help="output folder under results/ (default: cv)")
     a = ap.parse_args()
+    OUT = C.RESULTS_DIR / a.out
 
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "models").mkdir(exist_ok=True)

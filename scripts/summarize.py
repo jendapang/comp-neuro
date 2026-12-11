@@ -2,7 +2,10 @@
 
 Per fold, the seed with the best training ELBO is "selected"; all seeds are kept for spread.
 Usage:  .env/bin/python -m scripts.summarize
+        .env/bin/python -m scripts.summarize --cv robustness_D8/cv --forecast robustness_D8/forecast --tag D8
+        (the second writes results/summary_D8_*.csv)
 """
+import argparse
 import json
 
 import numpy as np
@@ -18,18 +21,24 @@ def load_dir(sub):
 
 
 def main():
-    cv = load_dir("cv")
-    fc = load_dir("forecast")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--cv", default="cv", help="folder of CV fits under results/")
+    ap.add_argument("--forecast", default="forecast", help="folder of forecast results under results/")
+    ap.add_argument("--tag", default="", help="written as results/summary_<tag>_*.csv")
+    a = ap.parse_args()
+    pre = f"summary_{a.tag}_" if a.tag else "summary_"
+    cv = load_dir(a.cv)
+    fc = load_dir(a.forecast)
     if cv.empty:
         print("no results yet"); return
     cv["n_params_total"] = cv.n_params.apply(lambda x: x["total"])
     keys = ["model", "D", "fold", "seed"]
     fcm = fc[fc.model != "PSTH"].rename(columns=lambda c: c if c in keys else f"fc_{c}")
     df = cv.merge(fcm[[c for c in fcm.columns if c in keys or c.startswith("fc_")]], on=keys, how="left")
-    df.to_csv(C.RESULTS_DIR / "summary_all_seeds.csv", index=False)
+    df.to_csv(C.RESULTS_DIR / f"{pre}all_seeds.csv", index=False)
 
     sel = df.loc[df.groupby(["model", "fold"]).train_elbo_per_bin.idxmax()]
-    sel.to_csv(C.RESULTS_DIR / "summary_selected.csv", index=False)
+    sel.to_csv(C.RESULTS_DIR / f"{pre}selected.csv", index=False)
     cols = ["bits_per_spike", "r2_sqrt", "r2_rate_psth", "test_elbo_per_bin",
             "fc_bits_per_spike", "fc_bits_per_spike_passive", "fc_bits_per_spike_active"]
     cols = [c for c in cols if c in sel]
