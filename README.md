@@ -12,11 +12,10 @@ LDS) to test whether inferred switches are an artifact.
 conda create -p .env python=3.10 -y
 .env/bin/python -m pip install "numpy<2" cython
 .env/bin/python -m pip install --no-build-isolation -r requirements.txt
+.env/bin/python -m pip install --no-deps nlb-tools==0.0.4   # pins an old pandas; see requirements.txt
 ```
 
 Troubleshooting:
-- If pip reports `ResolutionImpossible` (nlb-tools 0.0.4 pins `pandas<=1.3.4`), install everything
-  except `nlb-tools` from `requirements.txt`, then `.env/bin/python -m pip install --no-deps nlb-tools==0.0.4`.
 - If building `ssm` fails with clang errors and the repo path contains a space (e.g. macOS
   "Application Support"), create the env at a path without spaces and symlink it:
   `conda create -p /tmp/env310 python=3.10 -y && ln -s /tmp/env310 .env`.
@@ -59,6 +58,21 @@ done; wait
 .env/bin/python -m scripts.null_stats
 .env/bin/python make_figures.py
 ```
+
+## Figures
+
+`make_figures.py` regenerates every report figure from cached results without refitting
+(`make_figures.py fig3` makes one figure). Output goes to `figures/` (PNG + PDF);
+`FIG_SCALE=1.45 .env/bin/python make_figures.py` writes the larger-text talk versions to `figures/talk/`.
+Fitted models and per-fit outputs are not committed, so figures 3–5 need steps 2–5 to have been run first.
+
+| Figure | Content | Code | Needs (steps above) |
+|---|---|---|---|
+| Fig 1 | Force, hand speed, example units, PCA trajectories | `make_figures.py:fig1` | `results/data.npz` (1) |
+| Fig 2 | Model schematic, model ladder, metrics | `src/fig2_schematic.py` | nothing |
+| Fig 3 | Model comparison (forecast, co-smoothing, SLDS − LDS vs null) | `src/figs_results.py:fig3` | `results/cv`, `results/forecast`, `results/null` (2–4) |
+| Fig 4 | Switch timing, real vs null | `src/figs_results.py:fig4` | `results/data.npz`, `results/cv`, `results/null` (1, 2, 4) |
+| Fig 5 | Regime dynamics, real vs null | `src/figs_results.py:fig5` | `results/data.npz`, `results/regimes.json`, `results/regimes.npz` (1, 5) |
 
 ## Layout
 
